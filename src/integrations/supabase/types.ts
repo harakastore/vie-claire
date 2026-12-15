@@ -793,6 +793,25 @@ export type Database = {
         }
         Relationships: []
       }
+      goals_2027_plan: {
+        Row: {
+          sections: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          sections?: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          sections?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       habit_logs: {
         Row: {
           completed: boolean
