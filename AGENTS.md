@@ -1,5 +1,6 @@
 # Project architecture
 - Keep annual and 90-day checklist dialogs backed by existing goals records; persist custom board presentation modes and item completion in mission boards, so changing views never duplicates objectives or loses checks.
+- Store the 2027 goals checklist as one signed-in-user-owned plan with nested objectives, completion, notes and dates in its dedicated table.
 - Keep panel show/hide choices (e.g. hiding the weekly objectives and priorities block) as local device preferences, never as database records, so hiding a section never deletes or alters its data.
 
 - Capture financial and engagement changes with database triggers into user-scoped, read-only activity history, so every entry path is audited.

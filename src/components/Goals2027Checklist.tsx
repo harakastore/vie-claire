@@ -28,11 +28,14 @@ function GoalItem({ node, depth = 0, onUpdate }: {
   depth?: number;
   onUpdate: (id: string, patch: Partial<Pick<Goal2027Node, "completed" | "note" | "completedAt">>) => void;
 }) {
+  const [noteDraft, setNoteDraft] = useState(node.note);
   const childProgress = node.children ? getGoals2027Progress([{ id: node.id, title: node.text, items: node.children }]) : null;
+
+  useEffect(() => setNoteDraft(node.note), [node.id, node.note]);
 
   return (
     <div className={cn(
-      "min-w-0 rounded-lg border px-3 py-2.5 transition-colors",
+      "min-w-0 rounded-lg border px-3 py-2.5 text-card-foreground transition-colors",
       depth > 0 && "ml-3 border-l-2 border-l-amber-300/70 dark:border-l-amber-700",
       node.completed ? "border-amber-300/70 bg-amber-50/80 dark:border-amber-800 dark:bg-amber-950/25" : "border-border/70 bg-card",
     )}>
@@ -66,8 +69,11 @@ function GoalItem({ node, depth = 0, onUpdate }: {
         <div className="mt-2 grid gap-2 sm:grid-cols-[minmax(0,1fr)_180px]">
           <Textarea
             aria-label={`Note : ${node.text}`}
-            value={node.note}
-            onChange={(event) => onUpdate(node.id, { note: event.target.value })}
+            value={noteDraft}
+            onChange={(event) => setNoteDraft(event.target.value)}
+            onBlur={() => {
+              if (noteDraft !== node.note) onUpdate(node.id, { note: noteDraft });
+            }}
             placeholder="Ajouter une note…"
             rows={2}
             className="min-h-[58px] resize-y bg-background text-sm"
