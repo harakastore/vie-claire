@@ -7,44 +7,46 @@ const HIDDEN_KEY = "vie-claire:hidden-sections";
 const LEGACY_WEEKLY_KEY = "vie-claire:weekly-goals-hidden";
 
 /** Sections the user chose to hide on this device (never stored in the database). */
-function readHidden(): string[] {
+function readHidden(key: string): string[] {
   try {
-    const raw = localStorage.getItem(HIDDEN_KEY);
+    const raw = localStorage.getItem(key);
     const parsed = raw ? JSON.parse(raw) : [];
     const ids = Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string" && x !== "mission") : [];
-    if (localStorage.getItem(LEGACY_WEEKLY_KEY) === "1" && !ids.includes("weekly")) ids.push("weekly");
+    if (key === HIDDEN_KEY && localStorage.getItem(LEGACY_WEEKLY_KEY) === "1" && !ids.includes("weekly")) ids.push("weekly");
     return ids;
   } catch {
     return [];
   }
 }
 
-function writeHidden(ids: string[]) {
+function writeHidden(key: string, ids: string[]) {
   try {
-    localStorage.setItem(HIDDEN_KEY, JSON.stringify(ids));
-    localStorage.removeItem(LEGACY_WEEKLY_KEY);
+    localStorage.setItem(key, JSON.stringify(ids));
+    if (key === HIDDEN_KEY) localStorage.removeItem(LEGACY_WEEKLY_KEY);
   } catch {
     /* stockage indisponible */
   }
 }
 
-export function useHiddenSections() {
-  const [hidden, setHidden] = useState<string[]>(() => readHidden());
+/** `page` keeps each page's hidden sections separate; without it, the Objectifs page list is used. */
+export function useHiddenSections(page?: string) {
+  const key = page ? `${HIDDEN_KEY}:${page}` : HIDDEN_KEY;
+  const [hidden, setHidden] = useState<string[]>(() => readHidden(key));
 
   const isHidden = useCallback((id: string) => hidden.includes(id), [hidden]);
 
   const toggle = useCallback((id: string) => {
     setHidden((prev) => {
       const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      writeHidden(next);
+      writeHidden(key, next);
       return next;
     });
-  }, []);
+  }, [key]);
 
   const showAll = useCallback(() => {
     setHidden([]);
-    writeHidden([]);
-  }, []);
+    writeHidden(key, []);
+  }, [key]);
 
   return { hidden, hiddenCount: hidden.length, isHidden, toggle, showAll };
 }

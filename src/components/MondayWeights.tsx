@@ -7,13 +7,14 @@ import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "rec
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
+import { HideButton } from "@/components/SectionHide";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { weeklyWeightRows, type WeightLog } from "@/lib/weekly-weight";
 
-export function MondayWeights() {
+export function MondayWeights({ onHide }: { onHide?: () => void }) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [weeks, setWeeks] = useState(8);
@@ -59,6 +60,7 @@ export function MondayWeights() {
       <CardHeader className="bg-board-blue-soft py-3">
         <CardTitle className="flex items-center gap-2 text-base font-extrabold text-card-foreground">
           <Scale className="h-4 w-4" /> Mon poids chaque lundi
+          {onHide && <HideButton label="Mon poids chaque lundi" onClick={onHide} className="ml-auto bg-card text-card-foreground" />}
         </CardTitle>
       </CardHeader>
       <CardContent className="grid gap-5 p-4 lg:grid-cols-2">

@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { EditableText } from "@/components/EditableText";
+import { HideButton } from "@/components/SectionHide";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { BOARD_COLORS, BOARD_COLOR_NAMES } from "@/lib/board-colors";
@@ -20,9 +21,10 @@ type Props = {
   description?: string;
   gridClassName?: string;
   newSectionLabel?: string;
+  onHide?: () => void;
 };
 
-export function RoadmapPlan({ planKey, initial, title, description, gridClassName = "md:grid-cols-2", newSectionLabel = "Ajouter une étape" }: Props) {
+export function RoadmapPlan({ planKey, initial, title, description, gridClassName = "md:grid-cols-2", newSectionLabel = "Ajouter une étape", onHide }: Props) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const queryKey = ["user_plan", planKey, user?.id];
@@ -69,7 +71,10 @@ export function RoadmapPlan({ planKey, initial, title, description, gridClassNam
             <h2 className="text-xl font-extrabold tracking-tight">{title}</h2>
             {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
           </div>
-          <p className="text-sm font-bold tabular-nums">{progress.done} / {progress.total} faits · {progress.percent} %</p>
+          <div className="flex items-center gap-3">
+            <p className="text-sm font-bold tabular-nums">{progress.done} / {progress.total} faits · {progress.percent} %</p>
+            {onHide && <HideButton label={title} onClick={onHide} />}
+          </div>
         </div>
         <Progress value={progress.percent} className="mt-3 h-2.5" aria-label={`Progression ${title}`} />
         <p className="mt-2 text-xs text-muted-foreground">Cochez ce qui est fait. Double-cliquez sur un texte pour le modifier.</p>

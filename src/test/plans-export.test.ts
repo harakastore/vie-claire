@@ -66,3 +66,12 @@ describe("export Excel", () => {
     expect(sheets.find((s) => s.name === "Roadmap sport")!.rows).toHaveLength(11);
   });
 });
+
+import { weightGoalProgress } from "@/lib/weekly-weight";
+describe("objectif poids", () => {
+  it("calcule le chemin parcouru depuis le poids de début vers la cible", () => {
+    const p = weightGoalProgress({ start_weight_kg: 95, target_weight_kg: 93, target_date: "2027-02-07" }, 94, new Date(2026, 11, 21))!;
+    expect(p).toMatchObject({ start: 95, current: 94, target: 93, lostSoFar: 1, remaining: 1, pct: 50, daysLeft: 48 });
+    expect(weightGoalProgress(null, 94, new Date())).toBeNull();
+  });
+});

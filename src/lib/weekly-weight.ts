@@ -1,4 +1,4 @@
-import { addDays, format, startOfWeek } from "date-fns";
+import { addDays, differenceInCalendarDays, format, parseISO, startOfWeek } from "date-fns";
 
 export type WeightLog = { log_date: string; weight_kg: number | string };
 export type WeeklyWeightRow = { monday: string; weight: number | null; delta: number | null };
@@ -20,4 +20,17 @@ export function weeklyWeightRows(today: Date, weeks: number, logs: WeightLog[]):
     if (previous) row.delta = Math.round((row.weight - previous.weight!) * 10) / 10;
   });
   return rows;
+}
+
+type WeightGoal = { start_weight_kg: number | string; target_weight_kg: number | string; target_date: string };
+
+/** Progress from the starting weight towards the target, clamped between 0 and 100 %. */
+export function weightGoalProgress(goal: WeightGoal | null | undefined, current: number | null, today: Date) {
+  if (!goal || current === null) return null;
+  const start = Number(goal.start_weight_kg);
+  const target = Number(goal.target_weight_kg);
+  const totalToLose = start - target;
+  const lostSoFar = start - current;
+  const pct = totalToLose !== 0 ? Math.max(0, Math.min(100, (lostSoFar / totalToLose) * 100)) : 0;
+  return { start, target, current, lostSoFar, totalToLose, pct, remaining: current - target, daysLeft: differenceInCalendarDays(parseISO(goal.target_date), today) };
 }

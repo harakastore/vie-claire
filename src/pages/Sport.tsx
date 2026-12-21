@@ -19,6 +19,9 @@ import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
 import { RoadmapPlan } from "@/components/RoadmapPlan";
 import { MondayWeights } from "@/components/MondayWeights";
+import { WeightGoalCard } from "@/components/WeightGoalCard";
+import { useHiddenSections, HideButton, HiddenBar } from "@/components/SectionHide";
+import { Eye } from "lucide-react";
 import { SPORT_ROADMAP_KEY, createSportRoadmap } from "@/lib/plans";
 
 const DAY_NAMES = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
@@ -33,6 +36,7 @@ const MEAL_TYPES = [
 
 export default function Sport() {
   const { user } = useAuth();
+  const sections = useHiddenSections("sport");
   const now = new Date();
   const [weekStart, setWeekStart] = useState<Date>(startOfWeek(now, { weekStartsOn: 1 }));
   const wsStr = format(weekStart, "yyyy-MM-dd");
@@ -324,10 +328,17 @@ export default function Sport() {
               <p className="text-sm opacity-90 mt-1">Semaine du {format(weekStart, "d MMM", { locale: fr })} au {format(addDays(weekStart, 6), "d MMM yyyy", { locale: fr })}</p>
             </div>
           </div>
+          <div className="flex items-start gap-2">
+          {sections.hiddenCount > 0 && (
+            <Button size="sm" variant="secondary" onClick={sections.showAll}>
+              <Eye className="mr-1.5 h-3.5 w-3.5" /> Tout afficher ({sections.hiddenCount})
+            </Button>
+          )}
           <div className="bg-white/15 backdrop-blur rounded-xl p-3 text-center min-w-[120px]">
             <Dumbbell className="h-4 w-4 mx-auto mb-1" />
             <p className="text-xl font-black tabular-nums">{sportDays}/7</p>
             <p className="text-[10px] opacity-80 uppercase">Sessions</p>
+          </div>
           </div>
         </div>
       </div>
@@ -336,6 +347,7 @@ export default function Sport() {
       {(() => {
         const todayIdx = weekDays.findIndex(d => isSameDay(d, now));
         if (todayIdx < 0) return null;
+        if (sections.isHidden("today")) return <HiddenBar label="Programme d'aujourd'hui" onClick={() => sections.toggle("today")} />;
         const sp = weeklySports.find((s: any) => s.day_index === todayIdx);
         const program = sp?.program?.trim();
         const kcalBurned = sp?.kcal_burned || 0;
@@ -347,6 +359,7 @@ export default function Sport() {
               <CardTitle className="text-base flex items-center gap-2">
                 <Flame className="h-4 w-4 text-primary" />
                 Programme d'aujourd'hui — {format(now, "EEEE d MMMM", { locale: fr })}
+                <HideButton label="Programme d'aujourd'hui" onClick={() => sections.toggle("today")} className="ml-auto" />
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-3">
@@ -364,19 +377,31 @@ export default function Sport() {
       })()}
 
 
+      {/* OBJECTIF POIDS */}
+      {sections.isHidden("goal")
+        ? <HiddenBar label="Objectif poids" onClick={() => sections.toggle("goal")} />
+        : <WeightGoalCard onHide={() => sections.toggle("goal")} />}
+
       {/* ROADMAP ANNUELLE */}
-      <RoadmapPlan
-        planKey={SPORT_ROADMAP_KEY}
-        initial={createSportRoadmap}
-        title="Roadmap annuelle sport"
-        description="Vos phases de l’année : objectifs de poids, musculation, cardio et marathon."
-        gridClassName="lg:grid-cols-3"
-        newSectionLabel="Ajouter une phase"
-      />
+      {sections.isHidden("roadmap") ? <HiddenBar label="Roadmap annuelle sport" onClick={() => sections.toggle("roadmap")} /> : (
+        <RoadmapPlan
+          planKey={SPORT_ROADMAP_KEY}
+          initial={createSportRoadmap}
+          title="Roadmap annuelle sport"
+          description="Vos phases de l’année : objectifs de poids, musculation, cardio et marathon."
+          gridClassName="lg:grid-cols-3"
+          newSectionLabel="Ajouter une phase"
+          onHide={() => sections.toggle("roadmap")}
+        />
+      )}
 
       {/* POIDS DU LUNDI */}
-      <MondayWeights />
+      {sections.isHidden("weights")
+        ? <HiddenBar label="Mon poids chaque lundi" onClick={() => sections.toggle("weights")} />
+        : <MondayWeights onHide={() => sections.toggle("weights")} />}
 
+      {sections.isHidden("week") && <HiddenBar label="Programme de la semaine" onClick={() => sections.toggle("week")} />}
+      {!sections.isHidden("week") && (<>
       {/* Toolbar */}
       <Card>
         <CardContent className="pt-4 pb-4 flex items-center justify-between flex-wrap gap-3">
@@ -391,9 +416,12 @@ export default function Sport() {
               Suivante <ChevronRight className="h-4 w-4 ml-1" />
             </Button>
           </div>
+<div className="flex items-center gap-2">
           <Button size="sm" onClick={copyFromLastWeek} className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:opacity-90 text-white">
             <Copy className="h-3.5 w-3.5 mr-1.5" /> Copier programme semaine précédente
           </Button>
+          <HideButton label="Programme de la semaine" onClick={() => sections.toggle("week")} />
+          </div>
         </CardContent>
       </Card>
 
@@ -478,6 +506,7 @@ export default function Sport() {
           );
         })}
       </div>
+      </>)}
     </div>
   );
 }
