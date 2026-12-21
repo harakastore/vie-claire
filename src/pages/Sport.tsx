@@ -17,6 +17,9 @@ import {
 import heroPhoto from "@/assets/discipline-hero.png";
 import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
+import { RoadmapPlan } from "@/components/RoadmapPlan";
+import { MondayWeights } from "@/components/MondayWeights";
+import { SPORT_ROADMAP_KEY, createSportRoadmap } from "@/lib/plans";
 
 const DAY_NAMES = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 const BASAL_KCAL = 2000;
@@ -321,25 +324,10 @@ export default function Sport() {
               <p className="text-sm opacity-90 mt-1">Semaine du {format(weekStart, "d MMM", { locale: fr })} au {format(addDays(weekStart, 6), "d MMM yyyy", { locale: fr })}</p>
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-2 min-w-[300px]">
-            <div className="bg-white/15 backdrop-blur rounded-xl p-3 text-center">
-              <Dumbbell className="h-4 w-4 mx-auto mb-1" />
-              <p className="text-xl font-black tabular-nums">{sportDays}/7</p>
-              <p className="text-[10px] opacity-80 uppercase">Sessions</p>
-            </div>
-            <div className="bg-white/15 backdrop-blur rounded-xl p-3 text-center">
-              <Utensils className="h-4 w-4 mx-auto mb-1" />
-              <p className="text-xl font-black tabular-nums">{Math.round(weeklyMealKcalEaten)}</p>
-              <p className="text-[10px] opacity-80 uppercase">Kcal mangé</p>
-            </div>
-            <div className={cn(
-              "rounded-xl p-3 text-center backdrop-blur",
-              totalNet < 0 ? "bg-green-400/30" : totalNet > 1000 ? "bg-red-400/40" : "bg-white/15"
-            )}>
-              {totalNet < 0 ? <TrendingDown className="h-4 w-4 mx-auto mb-1" /> : <TrendingUp className="h-4 w-4 mx-auto mb-1" />}
-              <p className="text-xl font-black tabular-nums">{totalNet > 0 ? "+" : ""}{Math.round(totalNet)}</p>
-              <p className="text-[10px] opacity-80 uppercase">Net semaine</p>
-            </div>
+          <div className="bg-white/15 backdrop-blur rounded-xl p-3 text-center min-w-[120px]">
+            <Dumbbell className="h-4 w-4 mx-auto mb-1" />
+            <p className="text-xl font-black tabular-nums">{sportDays}/7</p>
+            <p className="text-[10px] opacity-80 uppercase">Sessions</p>
           </div>
         </div>
       </div>
@@ -370,37 +358,24 @@ export default function Sport() {
               ) : (
                 <p className="text-sm text-muted-foreground italic">Aucun programme défini pour aujourd'hui.</p>
               )}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t">
-                <div className="text-center">
-                  <p className="text-lg font-black tabular-nums">{Math.round(tot.kcal)}</p>
-                  <p className="text-[10px] uppercase text-muted-foreground">Kcal mangé</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-lg font-black tabular-nums">{Math.round(tot.protein)}g</p>
-                  <p className="text-[10px] uppercase text-muted-foreground">Protéines</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-lg font-black tabular-nums">{kcalBurned}</p>
-                  <p className="text-[10px] uppercase text-muted-foreground">Kcal brûlé</p>
-                </div>
-              </div>
             </CardContent>
           </Card>
         );
       })()}
 
 
-      {/* WEIGHT TRACKING */}
-      <WeightTrackerCard
-        goal={weightGoal}
-        progress={goalProgress}
-        currentWeight={currentWeight}
-        weightLogs={weightLogs}
-        todayWeight={todayWeight}
-        setTodayWeight={setTodayWeight}
-        onLog={logWeightToday}
-        onSaveGoal={saveGoal}
+      {/* ROADMAP ANNUELLE */}
+      <RoadmapPlan
+        planKey={SPORT_ROADMAP_KEY}
+        initial={createSportRoadmap}
+        title="Roadmap annuelle sport"
+        description="Vos phases de l’année : objectifs de poids, musculation, cardio et marathon."
+        gridClassName="lg:grid-cols-3"
+        newSectionLabel="Ajouter une phase"
       />
+
+      {/* POIDS DU LUNDI */}
+      <MondayWeights />
 
       {/* Toolbar */}
       <Card>
@@ -480,23 +455,13 @@ export default function Sport() {
                         className="h-6 w-24 text-xs border-0 p-0 focus-visible:ring-0"
                       />
                     </div>
-                    {hasData && (
-                      <div className={cn(
-                        "px-3 py-1 rounded-full text-xs font-black tabular-nums",
-                        isDeficitGoal ? "bg-green-100 text-green-700" :
-                        isSurplus ? "bg-red-100 text-red-700" :
-                        "bg-amber-100 text-amber-700"
-                      )}>
-                        Net {netKcal > 0 ? "+" : ""}{Math.round(netKcal)} kcal
-                      </div>
-                    )}
                   </div>
                 </div>
               </CardHeader>
               <CardContent className="pt-3 pb-4 space-y-4">
-                {/* Programme + brûlé */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <div className="md:col-span-2">
+                {/* Programme */}
+                <div>
+                  <div>
                     <Label className="text-[10px] flex items-center gap-1 mb-1"><Dumbbell className="h-3 w-3" /> Programme</Label>
                     <Textarea
                       placeholder="Ex: Pectoraux + triceps 45min, 15min cardio..."
@@ -506,279 +471,13 @@ export default function Sport() {
                       className="min-h-[50px] text-sm resize-none"
                     />
                   </div>
-                  <div>
-                    <Label className="text-[10px] flex items-center gap-1 mb-1"><Flame className="h-3 w-3 text-orange-500" /> Calories brûlées</Label>
-                    <Input
-                      type="number" placeholder="0" value={kcalBurned || ""}
-                      onChange={(e) => updateLocalSport(i, { kcal_burned: parseInt(e.target.value) || 0 })}
-                      onBlur={(e) => upsertSport(i, { kcal_burned: parseInt(e.target.value) || 0 })}
-                      className="h-9 text-sm tabular-nums"
-                    />
-                    <Button
-                      size="sm" variant="outline"
-                      onClick={() => estimateBurnedKcal(i)}
-                      disabled={!sp?.program?.trim() || estimatingBurn === i}
-                      className="h-7 w-full mt-1 text-[11px]"
-                    >
-                      {estimatingBurn === i ? "⏳ Calcul…" : <><Flame className="h-3 w-3 mr-1 text-orange-500" /> Estimer auto</>}
-                    </Button>
-                  </div>
                 </div>
 
-                {/* Repas */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                      <Utensils className="h-3.5 w-3.5" /> Repas du jour
-                    </h4>
-                    <div className="flex gap-3 text-[11px] text-muted-foreground">
-                      <span>Mangé : <strong className="text-foreground tabular-nums">{Math.round(dayTot.kcal)}</strong> / <span className="tabular-nums">{Math.round(dayTotPlanned.kcal)}</span> kcal</span>
-                      <span>Protéines : <strong className="text-emerald-600 tabular-nums">{Math.round(dayTot.protein)}g</strong></span>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
-                    {MEAL_TYPES.map((mt) => {
-                      const meal = meals.find((m: any) => m.day_date === dateStr && m.meal_type === mt.key);
-                      const items = meal ? mealItemsFor(meal.id) : [];
-                      const tot = meal ? mealTotals(meal.id) : { kcal: 0, protein: 0 };
-                      const Icon = mt.icon;
-                      const draftKey = `${dateStr}-${mt.key}`;
-                      const draft = newItem[draftKey] || { name: "", kcal: "", protein: "" };
-                      const isMealDone = !!meal?.completed;
-
-                      return (
-                        <div
-                          key={mt.key}
-                          className={cn(
-                            "rounded-lg border p-2 transition-all",
-                            isMealDone ? "bg-emerald-50/70 border-emerald-300 dark:bg-emerald-950/20" : "bg-card"
-                          )}
-                          style={!isMealDone ? { borderColor: `${mt.color}30` } : undefined}
-                        >
-                          <div className="flex items-center justify-between mb-1.5">
-                            <div className="flex items-center gap-1.5 min-w-0">
-                              <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: mt.color }} />
-                              <span className="text-[11px] font-bold uppercase tracking-wider truncate" style={{ color: mt.color }}>{mt.label}</span>
-                            </div>
-                            <button
-                              onClick={() => meal && toggleMealCompleted(dateStr, mt.key)}
-                              disabled={!meal || items.length === 0}
-                              className={cn(
-                                "h-5 w-5 rounded border flex items-center justify-center transition-all shrink-0",
-                                isMealDone ? "bg-emerald-500 border-emerald-500 text-white" :
-                                items.length > 0 ? "border-emerald-400 hover:bg-emerald-50" : "border-border/40 opacity-40 cursor-not-allowed"
-                              )}
-                              title={items.length === 0 ? "Ajoute au moins 1 aliment" : "Marquer comme mangé"}
-                            >
-                              {isMealDone && <CheckSquare className="h-3 w-3" />}
-                            </button>
-                          </div>
-
-                          {/* totals */}
-                          {items.length > 0 && (
-                            <div className="flex gap-1.5 mb-1.5 text-[10px]">
-                              <span className="bg-orange-100 dark:bg-orange-950/30 text-orange-700 dark:text-orange-400 px-1.5 py-0.5 rounded font-bold tabular-nums">{Math.round(tot.kcal)} kcal</span>
-                              <span className="bg-emerald-100 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 px-1.5 py-0.5 rounded font-bold tabular-nums">{Math.round(tot.protein)}g P</span>
-                            </div>
-                          )}
-
-                          {/* items list */}
-                          <div className="space-y-0.5 mb-1.5">
-                            {items.map((item: any) => (
-                              <div key={item.id} className="flex items-center gap-1 text-[11px] group/item">
-                                <span className="flex-1 truncate">{item.name}</span>
-                                <span className="text-muted-foreground tabular-nums shrink-0">{Math.round(item.kcal)}/{Math.round(item.protein_g)}g</span>
-                                <button onClick={() => deleteMealItem(item.id)} className="opacity-0 group-hover/item:opacity-100 text-destructive">
-                                  <Trash2 className="h-2.5 w-2.5" />
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-
-                          {/* add item form — smart AI parsing */}
-                          <div className="space-y-1">
-                            <Input
-                              placeholder='ex: "3 oeufs + 300g dinde"'
-                              value={draft.name}
-                              disabled={parsingKey === draftKey}
-                              onChange={(e) => setNewItem(p => ({ ...p, [draftKey]: { ...draft, name: e.target.value } }))}
-                              onKeyDown={(e) => e.key === "Enter" && addMealItemSmart(dateStr, mt.key)}
-                              className="h-7 text-[11px]"
-                            />
-                            <Button
-                              size="sm" variant="outline"
-                              onClick={() => addMealItemSmart(dateStr, mt.key)}
-                              disabled={!draft.name.trim() || parsingKey === draftKey}
-                              className="h-7 w-full text-[11px]"
-                            >
-                              {parsingKey === draftKey ? (
-                                <>⏳ Calcul…</>
-                              ) : (
-                                <><Plus className="h-3 w-3 mr-1" /> Ajouter (auto kcal/prot)</>
-                              )}
-                            </Button>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
               </CardContent>
             </Card>
           );
         })}
       </div>
     </div>
-  );
-}
-
-// ============== WEIGHT TRACKER COMPONENT ==============
-function WeightTrackerCard({ goal, progress, currentWeight, weightLogs, todayWeight, setTodayWeight, onLog, onSaveGoal }: any) {
-  const [editingGoal, setEditingGoal] = useState(false);
-  const [goalStart, setGoalStart] = useState<string>(goal?.start_weight_kg?.toString() || "93.5");
-  const [goalTarget, setGoalTarget] = useState<string>(goal?.target_weight_kg?.toString() || "90");
-  const [goalDate, setGoalDate] = useState<string>(goal?.target_date || "2026-05-31");
-
-  useEffect(() => {
-    if (goal) {
-      setGoalStart(goal.start_weight_kg.toString());
-      setGoalTarget(goal.target_weight_kg.toString());
-      setGoalDate(goal.target_date);
-    }
-  }, [goal]);
-
-  const handleSaveGoal = () => {
-    const s = parseFloat(goalStart), t = parseFloat(goalTarget);
-    if (isNaN(s) || isNaN(t)) return;
-    onSaveGoal(s, t, goalDate);
-    setEditingGoal(false);
-    toast({ title: "Objectif mis à jour 🎯" });
-  };
-
-  const motivationalMsg = (() => {
-    if (!progress) return "Enregistre ton poids pour démarrer le suivi";
-    if (progress.pct >= 100) return "🏆 Objectif atteint ! Bravo champion !";
-    if (progress.pct >= 75) return "🔥 Tu y es presque, continue !";
-    if (progress.pct >= 50) return "💪 Plus de la moitié du chemin parcouru !";
-    if (progress.pct >= 25) return "⚡ Belle dynamique, tiens bon !";
-    if (progress.pct > 0) return "🚀 C'est parti, premiers résultats visibles !";
-    return "🎯 Le chemin commence aujourd'hui";
-  })();
-
-  return (
-    <Card className="overflow-hidden border-2 border-primary/20 shadow-lg">
-      <div
-        className="p-5"
-        style={{ background: "linear-gradient(135deg, hsl(280, 60%, 25%) 0%, hsl(220, 70%, 30%) 100%)" }}
-      >
-        <div className="flex items-center justify-between flex-wrap gap-4 text-white">
-          <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center">
-              <Scale className="h-6 w-6" />
-            </div>
-            <div>
-              <h3 className="text-lg font-black tracking-tight">Objectif poids</h3>
-              <p className="text-xs opacity-80">{motivationalMsg}</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Input
-              type="number" step="0.1" placeholder="Poids du jour"
-              value={todayWeight}
-              onChange={(e) => setTodayWeight(e.target.value)}
-              className="h-9 w-32 text-sm tabular-nums bg-white/95 text-foreground"
-            />
-            <Button size="sm" onClick={onLog} disabled={!todayWeight} className="bg-white text-primary hover:bg-white/90">
-              Enregistrer
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      <CardContent className="p-5 space-y-4">
-        {progress ? (
-          <>
-            {/* Big numbers */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <div className="text-center p-3 rounded-lg bg-muted/50">
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Départ</p>
-                <p className="text-2xl font-black tabular-nums mt-1">{progress.start.toFixed(1)}<span className="text-xs text-muted-foreground ml-0.5">kg</span></p>
-              </div>
-              <div className="text-center p-3 rounded-lg bg-primary/10 border-2 border-primary/30">
-                <p className="text-[10px] uppercase tracking-wider text-primary font-bold">Actuel</p>
-                <p className="text-2xl font-black tabular-nums mt-1 text-primary">{progress.current.toFixed(1)}<span className="text-xs ml-0.5">kg</span></p>
-              </div>
-              <div className="text-center p-3 rounded-lg bg-emerald-500/10 border-2 border-emerald-500/30">
-                <p className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-center gap-1"><Target className="h-3 w-3" /> Cible</p>
-                <p className="text-2xl font-black tabular-nums mt-1 text-emerald-700 dark:text-emerald-400">{progress.target.toFixed(1)}<span className="text-xs ml-0.5">kg</span></p>
-              </div>
-              <div className="text-center p-3 rounded-lg bg-amber-500/10 border-2 border-amber-500/30">
-                <p className="text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400 font-bold">Reste</p>
-                <p className="text-2xl font-black tabular-nums mt-1 text-amber-700 dark:text-amber-400">{progress.remaining > 0 ? progress.remaining.toFixed(1) : 0}<span className="text-xs ml-0.5">kg</span></p>
-                <p className="text-[10px] text-muted-foreground mt-0.5">{progress.daysLeft > 0 ? `${progress.daysLeft}j restants` : "Échéance dépassée"}</p>
-              </div>
-            </div>
-
-            {/* Progress bar */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-bold flex items-center gap-1.5">
-                  <Trophy className="h-4 w-4 text-amber-500" /> Progression
-                </span>
-                <span className="font-black text-lg tabular-nums">{progress.pct.toFixed(0)}%</span>
-              </div>
-              <div className="h-4 bg-muted rounded-full overflow-hidden relative">
-                <div
-                  className="h-full transition-all duration-700 rounded-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600 shadow-md"
-                  style={{ width: `${progress.pct}%` }}
-                />
-                {progress.pct >= 100 && (
-                  <div className="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white">🏆 OBJECTIF ATTEINT</div>
-                )}
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Tu as perdu <strong className="text-emerald-600">{progress.lostSoFar.toFixed(1)} kg</strong> sur {progress.totalToLose.toFixed(1)} kg objectif
-              </p>
-            </div>
-          </>
-        ) : (
-          <div className="text-center py-4 text-sm text-muted-foreground">
-            {currentWeight === null
-              ? "Enregistre ton poids du jour pour activer le suivi."
-              : "Configure ton objectif ci-dessous."}
-          </div>
-        )}
-
-        {/* Goal config */}
-        <div className="pt-3 border-t">
-          {!editingGoal ? (
-            <Button variant="outline" size="sm" onClick={() => setEditingGoal(true)} className="w-full">
-              <Target className="h-3.5 w-3.5 mr-1.5" /> {goal ? "Modifier l'objectif" : "Définir mon objectif"}
-            </Button>
-          ) : (
-            <div className="space-y-2">
-              <div className="grid grid-cols-3 gap-2">
-                <div>
-                  <Label className="text-[10px]">Poids départ</Label>
-                  <Input type="number" step="0.1" value={goalStart} onChange={(e) => setGoalStart(e.target.value)} className="h-9 tabular-nums" />
-                </div>
-                <div>
-                  <Label className="text-[10px]">Poids cible</Label>
-                  <Input type="number" step="0.1" value={goalTarget} onChange={(e) => setGoalTarget(e.target.value)} className="h-9 tabular-nums" />
-                </div>
-                <div>
-                  <Label className="text-[10px]">Date cible</Label>
-                  <Input type="date" value={goalDate} onChange={(e) => setGoalDate(e.target.value)} className="h-9" />
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <Button size="sm" onClick={handleSaveGoal} className="flex-1">Sauvegarder</Button>
-                <Button size="sm" variant="outline" onClick={() => setEditingGoal(false)}>Annuler</Button>
-              </div>
-            </div>
-          )}
-        </div>
-      </CardContent>
-    </Card>
   );
 }

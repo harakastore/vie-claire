@@ -11,5 +11,6 @@
 - Share responsibility completion logs across the date-range tracker, individual history and daily blocks; invalidate sibling views after updates to keep checkboxes synchronized.
 - Keep learning editing in a modal and sport entry/history behind exercise-level dialogs, so overview pages stay focused.
 - Use the explicit calorie-entry flag for calorie summaries, so default-zero sports schedules are not counted as food logs.
-- Use shared tracking controls and task-name selection across dedicated pages and the embedded work timer to keep behavior consistent.
+- Store editable checklist roadmaps (cabinet, sport) as per-user keyed plans in the shared plans table, rendered by one roadmap component, so a new roadmap needs no new table or screen logic.
+- Keep the signed-in user object and the page layout stable across token refreshes and navigation, so returning to the tab or changing page never reloads every screen.
 - Derive recurring block tasks from their schedules without copying daily tasks, and load completion logs for the selected week so navigating dates never hides scheduled items or loses checks. A carried-over occurrence names the day it was missed, so a report is never mistaken for a task scheduled today.

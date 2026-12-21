@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from "react";
 import { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -23,7 +23,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
-        setSession(session);
+        // Keep the same session object when nothing changed, so returning to the tab does not reload every page.
+        setSession((prev) => (prev?.access_token === session?.access_token ? prev : session));
         setLoading(false);
         if (event === "TOKEN_REFRESHED" && !session) {
           // refresh failed → force redirect
@@ -36,7 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (error || !session) {
         setSession(null);
       } else {
-        setSession(session);
+        setSession((prev) => (prev?.access_token === session.access_token ? prev : session));
       }
       setLoading(false);
     });
@@ -60,8 +61,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut();
   };
 
+  // The user object stays the same across token refreshes: pages reload their data only when the account changes.
+  const userId = session?.user?.id ?? null;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const user = useMemo(() => session?.user ?? null, [userId]);
+  const value = useMemo(() => ({ session, user, loading, signOut }), [session, user, loading]);
+
   return (
-    <AuthContext.Provider value={{ session, user: session?.user ?? null, loading, signOut }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );

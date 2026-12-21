@@ -10,48 +10,13 @@ import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { Plus, Trash2, Pencil, List, Table2, Check, X, Trophy, Sparkles, Route, CheckSquare, ClipboardPaste, ArrowUpRight } from "lucide-react";
 import { parsePastedLines } from "@/lib/tracking";
+import { BOARD_COLORS, BOARD_COLOR_NAMES } from "@/lib/board-colors";
 
 type Item = { id: string; text: string; detail?: string; color: string; completed?: boolean };
 type Board = { id: string; title: string; display: "list" | "table" | "roadmap" | "checklist"; color: string; items: Item[]; sort_order: number };
 
-const COLORS: Record<string, { dot: string; chip: string; row: string; card: string; icon: string }> = {
-  amber: {
-    dot: "bg-board-amber",
-    chip: "bg-board-amber-soft text-card-foreground border-board-amber-border",
-    row: "bg-board-amber-soft border-l-board-amber",
-    card: "bg-board-amber-soft border-board-amber-border hover:border-board-amber",
-    icon: "bg-board-amber text-board-amber-foreground",
-  },
-  violet: {
-    dot: "bg-board-violet",
-    chip: "bg-board-violet-soft text-card-foreground border-board-violet-border",
-    row: "bg-board-violet-soft border-l-board-violet",
-    card: "bg-board-violet-soft border-board-violet-border hover:border-board-violet",
-    icon: "bg-board-violet text-board-violet-foreground",
-  },
-  blue: {
-    dot: "bg-board-blue",
-    chip: "bg-board-blue-soft text-card-foreground border-board-blue-border",
-    row: "bg-board-blue-soft border-l-board-blue",
-    card: "bg-board-blue-soft border-board-blue-border hover:border-board-blue",
-    icon: "bg-board-blue text-board-blue-foreground",
-  },
-  emerald: {
-    dot: "bg-board-emerald",
-    chip: "bg-board-emerald-soft text-card-foreground border-board-emerald-border",
-    row: "bg-board-emerald-soft border-l-board-emerald",
-    card: "bg-board-emerald-soft border-board-emerald-border hover:border-board-emerald",
-    icon: "bg-board-emerald text-board-emerald-foreground",
-  },
-  rose: {
-    dot: "bg-board-rose",
-    chip: "bg-board-rose-soft text-card-foreground border-board-rose-border",
-    row: "bg-board-rose-soft border-l-board-rose",
-    card: "bg-board-rose-soft border-board-rose-border hover:border-board-rose",
-    icon: "bg-board-rose text-board-rose-foreground",
-  },
-};
-const COLOR_NAMES = Object.keys(COLORS);
+const COLORS = BOARD_COLORS;
+const COLOR_NAMES = BOARD_COLOR_NAMES;
 const DISPLAY_LABELS: Record<Board["display"], string> = {
   list: "Liste",
   table: "Tableau",
@@ -62,7 +27,7 @@ const DEFAULT_MISSION = "Atteindre la liberté financière 5–10K$/mois grâce 
 const uid = () => crypto.randomUUID();
 
 function ColorPick({ value, onChange }: { value: string; onChange: (c: string) => void }) {
-  return <div className="flex gap-1.5">{COLOR_NAMES.map(c => (
+  return <div className="flex flex-wrap gap-1.5">{COLOR_NAMES.map(c => (
     <button key={c} type="button" aria-label={c} onClick={() => onChange(c)}
       className={cn("h-5 w-5 rounded-full", COLORS[c].dot, value === c && "ring-2 ring-offset-2 ring-foreground")} />
   ))}</div>;

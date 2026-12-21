@@ -103,6 +103,24 @@ export default {
             soft: "hsl(var(--board-rose-soft))",
             border: "hsl(var(--board-rose-border))",
           },
+          teal: {
+            DEFAULT: "hsl(var(--board-teal))",
+            foreground: "hsl(var(--board-teal-foreground))",
+            soft: "hsl(var(--board-teal-soft))",
+            border: "hsl(var(--board-teal-border))",
+          },
+          orange: {
+            DEFAULT: "hsl(var(--board-orange))",
+            foreground: "hsl(var(--board-orange-foreground))",
+            soft: "hsl(var(--board-orange-soft))",
+            border: "hsl(var(--board-orange-border))",
+          },
+          indigo: {
+            DEFAULT: "hsl(var(--board-indigo))",
+            foreground: "hsl(var(--board-indigo-foreground))",
+            soft: "hsl(var(--board-indigo-soft))",
+            border: "hsl(var(--board-indigo-border))",
+          },
         },
       },
       borderRadius: {

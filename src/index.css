@@ -97,6 +97,18 @@
     --board-rose-foreground: 0 0% 100%;
     --board-rose-soft: 345 80% 96%;
     --board-rose-border: 340 60% 82%;
+    --board-teal: 180 65% 34%;
+    --board-teal-foreground: 0 0% 100%;
+    --board-teal-soft: 180 55% 93%;
+    --board-teal-border: 180 45% 72%;
+    --board-orange: 22 90% 52%;
+    --board-orange-foreground: 0 0% 100%;
+    --board-orange-soft: 24 100% 94%;
+    --board-orange-border: 22 85% 76%;
+    --board-indigo: 238 60% 56%;
+    --board-indigo-foreground: 0 0% 100%;
+    --board-indigo-soft: 235 85% 96%;
+    --board-indigo-border: 238 60% 82%;
   }
 
   .dark {
@@ -159,6 +171,18 @@
     --board-rose-foreground: 340 60% 12%;
     --board-rose-soft: 340 35% 16%;
     --board-rose-border: 340 45% 38%;
+    --board-teal: 180 55% 60%;
+    --board-teal-foreground: 180 60% 10%;
+    --board-teal-soft: 180 30% 14%;
+    --board-teal-border: 180 40% 32%;
+    --board-orange: 22 90% 66%;
+    --board-orange-foreground: 22 70% 10%;
+    --board-orange-soft: 22 40% 15%;
+    --board-orange-border: 22 55% 36%;
+    --board-indigo: 238 80% 76%;
+    --board-indigo-foreground: 238 60% 12%;
+    --board-indigo-soft: 238 35% 17%;
+    --board-indigo-border: 238 45% 40%;
   }
 }
 

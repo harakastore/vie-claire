@@ -20,7 +20,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { EditableText } from "@/components/EditableText";
-import { WorkTimerWidget } from "@/components/WorkTimerWidget";
 import { ResponsibilityTasks } from "@/components/tracking/ResponsibilityTasks";
 import { BlockRecurringList, useBlockRecurring } from "@/components/BlockRecurring";
 import { GoalChecklistButton } from "@/components/GoalChecklistButton";
@@ -992,7 +991,6 @@ export default function Goals() {
                       Vue détaillée — Time-blocking & priorités
                     </p>
                   </div>
-                  <WorkTimerWidget />
                   <Button variant="ghost" size="icon" className="h-9 w-9 text-primary-foreground hover:bg-white/20 shrink-0"
                     disabled={expandedDayIndex >= 6} onClick={() => navigateExpandedDay(1)}>
                     <ChevronRight className="h-5 w-5" />

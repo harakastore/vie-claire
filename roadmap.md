@@ -24,3 +24,10 @@
 - [x] Suivi goals 2027 : liste complète, progression, filtre, notes, dates et sauvegarde par compte
 - [x] Suivi goals 2027 : page dédiée avec entrée dans le menu, retirée d’Objectifs & Tâches
 - [x] Mission & boutons : page dédiée, cartes colorées lisibles et retrait d’Objectifs & Tâches
+- [x] Export Excel : page dédiée, toutes les données organisées par feuille
+- [x] Boutons : une couleur différente par bouton (8 couleurs)
+- [x] Roadmap cabinet dentaire 2027 : page interactive, cases et modification
+- [x] Rechargements intempestifs au clic / retour sur l'onglet
+- [x] Retirer le timer (vue quotidienne et section)
+- [x] Sport : roadmap annuelle modifiable (3 phases)
+- [x] Sport : retirer le calcul des kcal, poids chaque lundi

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Receipt, CheckSquare, CreditCard, ListTodo, Target, Shield, Dumbbell, LogOut, Briefcase, User, GraduationCap, Trophy, History, CalendarCheck, Flame, TimerIcon, Medal, LayoutGrid } from "lucide-react";
+import { LayoutDashboard, Receipt, CheckSquare, CreditCard, ListTodo, Target, Shield, Dumbbell, LogOut, Briefcase, User, GraduationCap, Trophy, History, CalendarCheck, Flame, TimerIcon, Medal, LayoutGrid, Map as MapIcon, FileSpreadsheet } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -24,6 +24,7 @@ const items = [
   { title: "Mission & boutons", url: "/mission-boutons", icon: LayoutGrid },
   { title: "Suivi goals 2027", url: "/goals-2027", icon: Medal },
   { title: "Cabinet", url: "/cabinet", icon: Briefcase },
+  { title: "Roadmap cabinet 2027", url: "/roadmap-cabinet", icon: MapIcon },
   { title: "Moi-même", url: "/moi-meme", icon: User },
   { title: "Apprentissage", url: "/apprentissage", icon: GraduationCap },
   { title: "Discipline", url: "/discipline", icon: Shield },
@@ -31,7 +32,7 @@ const items = [
   { title: "Performances Sport", url: "/performances-sport", icon: Trophy },
   { title: "Responsabilités & vie", url: "/responsabilites", icon: CalendarCheck },
   { title: "Historique", url: "/historique", icon: History },
-  { title: "Timer travail", url: "/timer", icon: TimerIcon },
+  { title: "Export Excel", url: "/export", icon: FileSpreadsheet },
 ];
 
 export function AppSidebar() {

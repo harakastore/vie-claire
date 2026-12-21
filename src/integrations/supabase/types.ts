@@ -1721,6 +1721,28 @@ export type Database = {
         }
         Relationships: []
       }
+      user_plans: {
+        Row: {
+          plan_key: string
+          sections: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          plan_key: string
+          sections?: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          plan_key?: string
+          sections?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       weekly_sports: {
         Row: {
           completed: boolean

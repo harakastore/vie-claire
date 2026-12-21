@@ -71,6 +71,13 @@
       "when": 1797294215927,
       "tag": "0009_optimize_goals_2027_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797863435373,
+      "tag": "0010_create_user_plans",
+      "breakpoints": true
     }
   ]
 }
