@@ -23,6 +23,7 @@ const items = [
   { title: "Objectifs & Tâches", url: "/objectifs", icon: Target },
   { title: "Mission & boutons", url: "/mission-boutons", icon: LayoutGrid },
   { title: "Suivi goals 2027", url: "/goals-2027", icon: Medal },
+  { title: "Sunday check", url: "/sunday-check", icon: CalendarCheck },
   { title: "Cabinet", url: "/cabinet", icon: Briefcase },
   { title: "Roadmap cabinet 2027", url: "/roadmap-cabinet", icon: MapIcon },
   { title: "Moi-même", url: "/moi-meme", icon: User },

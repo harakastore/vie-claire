@@ -11,6 +11,7 @@ import Expenses from "./pages/Expenses";
 import Credits from "./pages/Credits";
 import Goals from "./pages/Goals";
 import Goals2027 from "./pages/Goals2027";
+import SundayCheck from "./pages/SundayCheck";
 import MissionBoutons from "./pages/MissionBoutons";
 import Discipline from "./pages/Discipline";
 import Sport from "./pages/Sport";
@@ -59,6 +60,7 @@ const App = () => (
               <Route path="/credits" element={<Credits />} />
               <Route path="/objectifs" element={<Goals />} />
               <Route path="/goals-2027" element={<Goals2027 />} />
+              <Route path="/sunday-check" element={<SundayCheck />} />
               <Route path="/mission-boutons" element={<MissionBoutons />} />
               <Route path="/discipline" element={<Discipline />} />
               <Route path="/sport" element={<Sport />} />

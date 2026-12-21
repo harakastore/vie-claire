@@ -14,3 +14,5 @@
 - Store editable checklist roadmaps (cabinet, sport) as per-user keyed plans in the shared plans table, rendered by one roadmap component, so a new roadmap needs no new table or screen logic.
 - Keep the signed-in user object and the page layout stable across token refreshes and navigation, so returning to the tab or changing page never reloads every screen.
 - Derive recurring block tasks from their schedules without copying daily tasks, and load completion logs for the selected week so navigating dates never hides scheduled items or loses checks. A carried-over occurrence names the day it was missed, so a report is never mistaken for a task scheduled today.
+
+- Store Sunday reviews separately from annual completion, keyed by owner, Sunday and goal year, with objective snapshots; aggregate progress under caller RLS to preserve weekly history without altering annual checks.

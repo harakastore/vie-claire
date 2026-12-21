@@ -11,7 +11,7 @@ export type PlatformData = Record<string, Row[]>;
 /** table → [column used to page through rows, columns to read] */
 const TABLES: Record<string, [string, string?]> = {
   expenses: ["id"], revenues: ["id"], credits: ["id"], credit_payments: ["id"], suppliers: ["id"], payments: ["id"],
-  goals: ["id"], goals_2027_plan: ["user_id"], daily_tasks: ["id"], daily_day_themes: ["id"],
+  sunday_reviews: ["sunday"], goals: ["id"], goals_2027_plan: ["user_id"], daily_tasks: ["id"], daily_day_themes: ["id"],
   block_recurring_tasks: ["id"], block_recurring_logs: ["id"], daily_habits: ["id"], daily_habit_logs: ["id"],
   responsibilities: ["id"], responsibility_logs: ["id"], mission_boards: ["id"], life_mission: ["user_id"],
   user_plans: ["plan_key"], cabinet_tasks: ["id"], cabinet_marketing_strategies: ["id"], cabinet_roadmap: ["id"],
@@ -90,6 +90,7 @@ export function buildSheets(db: PlatformData): ExportSheet[] {
     { name: "Fournisseurs", rows: by(t("suppliers"), "name"), cols: [c("Nom", "name"), c("Type", "type"), c("Téléphone", "phone"), c("RIB", "rib"), c("Solde (DH)", "balance", "num")] },
     { name: "Paiements fournisseurs", rows: byDesc(t("payments"), "date"), cols: [c("Date", "date", "date"), c("Fournisseur", (r) => r.supplier_name || suppliers.get(r.supplier_id)), c("Montant (DH)", "amount", "num"), c("Payé (DH)", "paid_amount", "num"), c("Statut", "status"), c("Référence", "reference"), c("Nb factures", "invoice_count", "num"), c("Notes", "notes", "text", 50)] },
     { name: "Objectifs", rows: by(by(t("goals"), "created_at"), "type"), cols: [c("Niveau", "type"), c("Objectif", "title", "text", 60), c("Thème", "category"), c("Statut", "status"), c("Progression (%)", "progress", "num"), c("Année", "year", "num"), c("Mois", "month", "num"), c("Semaine du", "week_start", "date"), c("Début", "start_date", "date"), c("Fin", "end_date", "date")] },
+    { name: "Sunday check", rows: byDesc(t("sunday_reviews"), "sunday").flatMap(r => (r.entries?.length ? r.entries : [{}]).map((e: Row) => ({ sunday: r.sunday, year: r.goal_year, reviewed: r.reviewed, section: e.section, text: e.text, advanced: e.advanced }))), cols: [c("Dimanche", "sunday", "date"), c("Année des objectifs", "year", "num"), c("Bilan renseigné", "reviewed", "bool"), c("Domaine", "section", "text", 32), c("Objectif", "text", "text", 70), c("Avancée cette semaine", "advanced", "bool")] },
     { name: "Suivi goals 2027", rows: flattenGoals2027(t("goals_2027_plan")[0]?.sections), cols: [c("Domaine", "section", "text", 32), c("Niveau", "level", "num"), c("Objectif", "text", "text", 70), c("Fait", "completed", "bool"), c("Date de réalisation", "completedAt", "date"), c("Note", "note", "text", 50)] },
     { name: "Mission & boutons", rows: [
       ...t("life_mission").map((m) => ({ board: "MISSION DE VIE", text: m.mission_text })),

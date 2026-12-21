@@ -31,3 +31,9 @@
 - [x] Retirer le timer (vue quotidienne et section)
 - [x] Sport : roadmap annuelle modifiable (3 phases)
 - [x] Sport : retirer le calcul des kcal, poids chaque lundi
+
+- [x] Sunday check : bilan par dimanche, sauvegarde indépendante et suivi visuel des avancées (interface testée avec données simulées)
+
+- [x] Sunday check : utiliser uniquement Suivi goals 2027 (choix confirmé)
+
+- [ ] Sunday check : vérifier la sauvegarde et les statistiques sur Lovable Cloud, puis actualiser les types générés — bloqué par la connexion Cloud indisponible
