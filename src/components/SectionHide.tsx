@@ -11,7 +11,7 @@ function readHidden(): string[] {
   try {
     const raw = localStorage.getItem(HIDDEN_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    const ids = Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+    const ids = Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string" && x !== "mission") : [];
     if (localStorage.getItem(LEGACY_WEEKLY_KEY) === "1" && !ids.includes("weekly")) ids.push("weekly");
     return ids;
   } catch {

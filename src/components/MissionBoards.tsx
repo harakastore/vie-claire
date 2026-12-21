@@ -8,30 +8,67 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { Plus, Trash2, Pencil, List, Table2, Check, X, Trophy, Sparkles, Route, CheckSquare, ClipboardPaste, EyeOff } from "lucide-react";
+import { Plus, Trash2, Pencil, List, Table2, Check, X, Trophy, Sparkles, Route, CheckSquare, ClipboardPaste, ArrowUpRight } from "lucide-react";
 import { parsePastedLines } from "@/lib/tracking";
 
 type Item = { id: string; text: string; detail?: string; color: string; completed?: boolean };
 type Board = { id: string; title: string; display: "list" | "table" | "roadmap" | "checklist"; color: string; items: Item[]; sort_order: number };
 
-const COLORS: Record<string, { dot: string; chip: string; row: string }> = {
-  amber: { dot: "bg-amber-500", chip: "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800", row: "bg-amber-50 dark:bg-amber-950/30 border-l-amber-500" },
-  violet: { dot: "bg-violet-500", chip: "bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800", row: "bg-violet-50 dark:bg-violet-950/30 border-l-violet-500" },
-  blue: { dot: "bg-blue-500", chip: "bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800", row: "bg-blue-50 dark:bg-blue-950/30 border-l-blue-500" },
-  emerald: { dot: "bg-emerald-500", chip: "bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800", row: "bg-emerald-50 dark:bg-emerald-950/30 border-l-emerald-500" },
-  rose: { dot: "bg-rose-500", chip: "bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800", row: "bg-rose-50 dark:bg-rose-950/30 border-l-rose-500" },
+const COLORS: Record<string, { dot: string; chip: string; row: string; card: string; icon: string }> = {
+  amber: {
+    dot: "bg-board-amber",
+    chip: "bg-board-amber-soft text-card-foreground border-board-amber-border",
+    row: "bg-board-amber-soft border-l-board-amber",
+    card: "bg-board-amber-soft border-board-amber-border hover:border-board-amber",
+    icon: "bg-board-amber text-board-amber-foreground",
+  },
+  violet: {
+    dot: "bg-board-violet",
+    chip: "bg-board-violet-soft text-card-foreground border-board-violet-border",
+    row: "bg-board-violet-soft border-l-board-violet",
+    card: "bg-board-violet-soft border-board-violet-border hover:border-board-violet",
+    icon: "bg-board-violet text-board-violet-foreground",
+  },
+  blue: {
+    dot: "bg-board-blue",
+    chip: "bg-board-blue-soft text-card-foreground border-board-blue-border",
+    row: "bg-board-blue-soft border-l-board-blue",
+    card: "bg-board-blue-soft border-board-blue-border hover:border-board-blue",
+    icon: "bg-board-blue text-board-blue-foreground",
+  },
+  emerald: {
+    dot: "bg-board-emerald",
+    chip: "bg-board-emerald-soft text-card-foreground border-board-emerald-border",
+    row: "bg-board-emerald-soft border-l-board-emerald",
+    card: "bg-board-emerald-soft border-board-emerald-border hover:border-board-emerald",
+    icon: "bg-board-emerald text-board-emerald-foreground",
+  },
+  rose: {
+    dot: "bg-board-rose",
+    chip: "bg-board-rose-soft text-card-foreground border-board-rose-border",
+    row: "bg-board-rose-soft border-l-board-rose",
+    card: "bg-board-rose-soft border-board-rose-border hover:border-board-rose",
+    icon: "bg-board-rose text-board-rose-foreground",
+  },
+};
+const COLOR_NAMES = Object.keys(COLORS);
+const DISPLAY_LABELS: Record<Board["display"], string> = {
+  list: "Liste",
+  table: "Tableau",
+  roadmap: "Roadmap",
+  checklist: "Checklist",
 };
 const DEFAULT_MISSION = "Atteindre la liberté financière 5–10K$/mois grâce au business — le cabinet n'est qu'un bonus.";
 const uid = () => crypto.randomUUID();
 
 function ColorPick({ value, onChange }: { value: string; onChange: (c: string) => void }) {
-  return <div className="flex gap-1.5">{Object.keys(COLORS).map(c => (
+  return <div className="flex gap-1.5">{COLOR_NAMES.map(c => (
     <button key={c} type="button" aria-label={c} onClick={() => onChange(c)}
       className={cn("h-5 w-5 rounded-full", COLORS[c].dot, value === c && "ring-2 ring-offset-2 ring-foreground")} />
   ))}</div>;
 }
 
-export function MissionBoards({ onHide }: { onHide?: () => void } = {}) {
+export function MissionBoards() {
   const { user } = useAuth();
   const [mission, setMission] = useState(DEFAULT_MISSION);
   const [editingMission, setEditingMission] = useState(false);
@@ -77,8 +114,9 @@ export function MissionBoards({ onHide }: { onHide?: () => void } = {}) {
 
   const createBoard = async () => {
     const t = newTitle.trim(); if (!t || !user) return;
+    const color = COLOR_NAMES[boards.length % COLOR_NAMES.length];
     const { data, error } = await supabase.from("mission_boards")
-      .insert({ user_id: user.id, title: t, color: "violet", display: "list", sort_order: boards.length }).select().single();
+      .insert({ user_id: user.id, title: t, color, display: "list", sort_order: boards.length }).select().single();
     if (error) return toast({ title: "Erreur", description: error.message, variant: "destructive" });
     if (!data) return;
     setBoards(bs => [...bs, data as unknown as Board]); setNewTitle(""); setCreating(false); setOpenId(data.id);
@@ -94,58 +132,80 @@ export function MissionBoards({ onHide }: { onHide?: () => void } = {}) {
   const open = boards.find(b => b.id === openId) || null;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-amber-300/40 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 dark:from-amber-950/40 dark:via-yellow-950/30 dark:to-orange-950/40 p-5 shadow-sm">
-      <div className="relative flex items-start gap-4">
-        <div className="shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/30">
-          <Trophy className="h-6 w-6 text-white" />
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="vc-label text-amber-700 dark:text-amber-400 mb-1 flex items-center gap-1.5">
-            <Sparkles className="h-3 w-3" /> Mission de vie
-          </p>
-          {editingMission ? (
-            <div className="space-y-2">
-              <Textarea autoFocus value={draft} onChange={e => setDraft(e.target.value)} rows={2}
-                onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); saveMission(); } if (e.key === "Escape") setEditingMission(false); }} />
-              <div className="flex gap-2"><Button size="sm" onClick={saveMission}><Check className="h-3.5 w-3.5 mr-1" />Enregistrer</Button>
-                <Button size="sm" variant="ghost" onClick={() => setEditingMission(false)}>Annuler</Button></div>
-            </div>
-          ) : (
-            <div className="group flex items-start gap-2">
-              <p onDoubleClick={() => { setDraft(mission); setEditingMission(true); }} title="Double-cliquez pour modifier"
-                className="text-sm sm:text-base font-extrabold leading-snug text-foreground cursor-pointer whitespace-pre-wrap">{mission}</p>
-              <button aria-label="Modifier la mission" onClick={() => { setDraft(mission); setEditingMission(true); }}
-                className="opacity-60 hover:opacity-100 shrink-0 mt-0.5"><Pencil className="h-3.5 w-3.5" /></button>
-            </div>
-          )}
-          <div className="flex flex-wrap items-center gap-2 mt-3">
-            {boards.map(b => (
-              <Button key={b.id} variant="outline" size="sm" onClick={() => setOpenId(b.id)}
-                className={cn("h-auto max-w-full px-3 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wide whitespace-normal break-words", COLORS[b.color]?.chip)}>
-                {b.display === "checklist" && <CheckSquare className="h-3.5 w-3.5 mr-1 shrink-0" />}
-                {b.title} <span className="opacity-60 font-medium">· {b.display === "checklist" ? `${b.items.filter(i => i.completed).length}/` : ""}{b.items.length}</span>
-              </Button>
-            ))}
-            {creating ? (
-              <div className="flex items-center gap-1">
-                <Input autoFocus value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder="Ex : GRATITUDES" className="h-8 w-40 text-xs"
-                  onKeyDown={e => { if (e.key === "Enter") createBoard(); if (e.key === "Escape") setCreating(false); }} />
-                <Button size="icon" className="h-8 w-8" onClick={createBoard}><Check className="h-3.5 w-3.5" /></Button>
-                <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setCreating(false)}><X className="h-3.5 w-3.5" /></Button>
+    <div className="space-y-8">
+      <section aria-labelledby="mission-title" className="rounded-3xl border border-board-amber-border bg-board-amber-soft p-5 shadow-sm sm:p-6">
+        <div className="flex items-start gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-board-amber text-board-amber-foreground shadow-sm">
+            <Trophy className="h-6 w-6" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p id="mission-title" className="vc-label mb-2 flex items-center gap-1.5 text-card-foreground">
+              <Sparkles className="h-3.5 w-3.5" /> Mission de vie
+            </p>
+            {editingMission ? (
+              <div className="space-y-2">
+                <Textarea autoFocus aria-label="Mission de vie" value={draft} onChange={e => setDraft(e.target.value)} rows={3}
+                  onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); saveMission(); } if (e.key === "Escape") setEditingMission(false); }} />
+                <div className="flex gap-2"><Button size="sm" onClick={saveMission}><Check className="mr-1 h-3.5 w-3.5" />Enregistrer</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setEditingMission(false)}>Annuler</Button></div>
               </div>
             ) : (
-              <Button size="sm" variant="outline" className="h-8 rounded-full text-xs" onClick={() => setCreating(true)}>
-                <Plus className="h-3.5 w-3.5 mr-1" />Nouveau bouton
-              </Button>
+              <div className="group flex items-start gap-3">
+                <p onDoubleClick={() => { setDraft(mission); setEditingMission(true); }} title="Double-cliquez pour modifier"
+                  className="cursor-pointer whitespace-pre-wrap text-base font-extrabold leading-relaxed text-card-foreground sm:text-lg">{mission}</p>
+                <button aria-label="Modifier la mission" onClick={() => { setDraft(mission); setEditingMission(true); }}
+                  className="mt-1 shrink-0 rounded-md p-1 text-card-foreground opacity-60 transition-opacity hover:opacity-100"><Pencil className="h-4 w-4" /></button>
+              </div>
             )}
           </div>
         </div>
-        {onHide && (
-          <Button size="sm" variant="ghost" className="h-7 px-2 shrink-0" aria-label="Masquer Mission de vie" title="Masquer Mission de vie" onClick={onHide}>
-            <EyeOff className="h-3.5 w-3.5" />
-          </Button>
+      </section>
+
+      <section aria-labelledby="boards-title" className="space-y-4">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <h2 id="boards-title" className="text-xl font-extrabold tracking-tight">Mes boutons</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Cliquez sur une carte pour lire ou modifier son contenu.</p>
+          </div>
+          {!creating && <Button onClick={() => setCreating(true)}><Plus className="mr-2 h-4 w-4" />Nouveau bouton</Button>}
+        </div>
+
+        {creating && (
+          <form className="flex flex-col gap-2 rounded-xl border bg-card p-3 sm:flex-row" onSubmit={e => { e.preventDefault(); createBoard(); }}>
+            <Input autoFocus aria-label="Nom du nouveau bouton" value={newTitle} onChange={e => setNewTitle(e.target.value)}
+              placeholder="Ex : VISION" onKeyDown={e => { if (e.key === "Escape") setCreating(false); }} />
+            <div className="flex gap-2">
+              <Button type="submit" disabled={!newTitle.trim()}><Check className="mr-1 h-4 w-4" />Créer</Button>
+              <Button type="button" variant="ghost" onClick={() => setCreating(false)}><X className="mr-1 h-4 w-4" />Annuler</Button>
+            </div>
+          </form>
         )}
-      </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {boards.map(board => {
+            const DisplayIcon = board.display === "checklist" ? CheckSquare : board.display === "roadmap" ? Route : board.display === "table" ? Table2 : List;
+            const completed = board.items.filter(item => item.completed).length;
+            return (
+              <button key={board.id} type="button" aria-label={`Ouvrir ${board.title}`} onClick={() => setOpenId(board.id)}
+                className={cn("group flex min-h-44 w-full flex-col rounded-2xl border-2 p-5 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", COLORS[board.color]?.card || COLORS.violet.card)}>
+                <div className="flex items-start justify-between gap-3">
+                  <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl", COLORS[board.color]?.icon || COLORS.violet.icon)}>
+                    <DisplayIcon className="h-5 w-5" />
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 text-card-foreground opacity-50 transition-opacity group-hover:opacity-100" />
+                </div>
+                <h3 className="mt-4 break-words text-lg font-extrabold uppercase leading-snug tracking-wide text-card-foreground">{board.title}</h3>
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+                  <span className="rounded-full border bg-card/70 px-2.5 py-1 text-xs font-bold text-card-foreground">{DISPLAY_LABELS[board.display]}</span>
+                  <span className="text-xs font-bold text-card-foreground">
+                    {board.display === "checklist" ? `${completed} / ${board.items.length} faits` : `${board.items.length} élément${board.items.length > 1 ? "s" : ""}`}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
       {open && <BoardDialog board={open} onClose={() => setOpenId(null)} onUpdate={p => updateBoard(open.id, p)} onDelete={() => deleteBoard(open.id)} />}
     </div>
   );

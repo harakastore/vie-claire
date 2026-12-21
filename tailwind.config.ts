@@ -72,6 +72,38 @@ export default {
           perso: "hsl(var(--sector-perso))",
           cabinet: "hsl(var(--sector-cabinet))",
         },
+        board: {
+          amber: {
+            DEFAULT: "hsl(var(--board-amber))",
+            foreground: "hsl(var(--board-amber-foreground))",
+            soft: "hsl(var(--board-amber-soft))",
+            border: "hsl(var(--board-amber-border))",
+          },
+          violet: {
+            DEFAULT: "hsl(var(--board-violet))",
+            foreground: "hsl(var(--board-violet-foreground))",
+            soft: "hsl(var(--board-violet-soft))",
+            border: "hsl(var(--board-violet-border))",
+          },
+          blue: {
+            DEFAULT: "hsl(var(--board-blue))",
+            foreground: "hsl(var(--board-blue-foreground))",
+            soft: "hsl(var(--board-blue-soft))",
+            border: "hsl(var(--board-blue-border))",
+          },
+          emerald: {
+            DEFAULT: "hsl(var(--board-emerald))",
+            foreground: "hsl(var(--board-emerald-foreground))",
+            soft: "hsl(var(--board-emerald-soft))",
+            border: "hsl(var(--board-emerald-border))",
+          },
+          rose: {
+            DEFAULT: "hsl(var(--board-rose))",
+            foreground: "hsl(var(--board-rose-foreground))",
+            soft: "hsl(var(--board-rose-soft))",
+            border: "hsl(var(--board-rose-border))",
+          },
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -76,6 +76,27 @@
     --carryover: 30 85% 32%;
     --carryover-bg: 38 80% 93%;
     --carryover-border: 35 60% 76%;
+
+    --board-amber: 38 92% 50%;
+    --board-amber-foreground: 25 80% 12%;
+    --board-amber-soft: 45 100% 94%;
+    --board-amber-border: 38 85% 70%;
+    --board-violet: 270 60% 55%;
+    --board-violet-foreground: 0 0% 100%;
+    --board-violet-soft: 270 80% 96%;
+    --board-violet-border: 270 55% 80%;
+    --board-blue: 217 80% 55%;
+    --board-blue-foreground: 0 0% 100%;
+    --board-blue-soft: 217 90% 96%;
+    --board-blue-border: 217 70% 82%;
+    --board-emerald: 155 60% 38%;
+    --board-emerald-foreground: 0 0% 100%;
+    --board-emerald-soft: 150 55% 94%;
+    --board-emerald-border: 150 45% 75%;
+    --board-rose: 340 70% 52%;
+    --board-rose-foreground: 0 0% 100%;
+    --board-rose-soft: 345 80% 96%;
+    --board-rose-border: 340 60% 82%;
   }
 
   .dark {
@@ -118,6 +139,26 @@
     --carryover: 38 92% 70%;
     --carryover-bg: 38 55% 14%;
     --carryover-border: 38 55% 34%;
+    --board-amber: 38 92% 62%;
+    --board-amber-foreground: 25 80% 10%;
+    --board-amber-soft: 35 45% 15%;
+    --board-amber-border: 38 60% 35%;
+    --board-violet: 270 70% 72%;
+    --board-violet-foreground: 270 60% 12%;
+    --board-violet-soft: 270 35% 16%;
+    --board-violet-border: 270 45% 38%;
+    --board-blue: 217 90% 72%;
+    --board-blue-foreground: 220 70% 12%;
+    --board-blue-soft: 217 40% 16%;
+    --board-blue-border: 217 55% 38%;
+    --board-emerald: 155 55% 62%;
+    --board-emerald-foreground: 155 60% 10%;
+    --board-emerald-soft: 155 30% 14%;
+    --board-emerald-border: 155 40% 32%;
+    --board-rose: 340 80% 72%;
+    --board-rose-foreground: 340 60% 12%;
+    --board-rose-soft: 340 35% 16%;
+    --board-rose-border: 340 45% 38%;
   }
 }
 

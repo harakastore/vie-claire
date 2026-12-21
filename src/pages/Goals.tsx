@@ -23,7 +23,6 @@ import { EditableText } from "@/components/EditableText";
 import { WorkTimerWidget } from "@/components/WorkTimerWidget";
 import { ResponsibilityTasks } from "@/components/tracking/ResponsibilityTasks";
 import { BlockRecurringList, useBlockRecurring } from "@/components/BlockRecurring";
-import { MissionBoards } from "@/components/MissionBoards";
 import { GoalChecklistButton } from "@/components/GoalChecklistButton";
 import { useHiddenSections, HideButton, HiddenBar } from "@/components/SectionHide";
 
@@ -1560,10 +1559,6 @@ export default function Goals() {
 
   return (
     <div className={cn("space-y-6 animate-fade-in", focusTasksOnly && "space-y-3")}>
-      {!focusTasksOnly && (sections.isHidden("mission")
-        ? <HiddenBar label="Mission de vie & boutons" onClick={() => sections.toggle("mission")} />
-        : <MissionBoards onHide={() => sections.toggle("mission")} />
-      )}
       {!focusTasksOnly && (
               <div className="flex flex-wrap gap-2">
                 {!sections.isHidden("yearly") && <GoalChecklistButton title={`Objectifs ${currentYear}`} completed={goalsYearly.filter(g => g.status === "achieved").length} total={goalsYearly.length} onHide={() => sections.toggle("yearly")}>

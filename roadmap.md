@@ -23,3 +23,4 @@
 - [x] Tâches — vue semaine : thème modifiable et sauvegardé pour chaque jour
 - [x] Suivi goals 2027 : liste complète, progression, filtre, notes, dates et sauvegarde par compte
 - [x] Suivi goals 2027 : page dédiée avec entrée dans le menu, retirée d’Objectifs & Tâches
+- [x] Mission & boutons : page dédiée, cartes colorées lisibles et retrait d’Objectifs & Tâches
