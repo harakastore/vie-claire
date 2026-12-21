@@ -10,6 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import Expenses from "./pages/Expenses";
 import Credits from "./pages/Credits";
 import Goals from "./pages/Goals";
+import Goals2027 from "./pages/Goals2027";
 import Discipline from "./pages/Discipline";
 import Sport from "./pages/Sport";
 import Cabinet from "./pages/Cabinet";
@@ -53,6 +54,7 @@ const App = () => (
             <Route path="/credits" element={<ProtectedRoute><Credits /></ProtectedRoute>} />
             <Route path="/engagements" element={<Navigate to="/objectifs" replace />} />
             <Route path="/objectifs" element={<ProtectedRoute><Goals /></ProtectedRoute>} />
+            <Route path="/goals-2027" element={<ProtectedRoute><Goals2027 /></ProtectedRoute>} />
             <Route path="/discipline" element={<ProtectedRoute><Discipline /></ProtectedRoute>} />
             <Route path="/sport" element={<ProtectedRoute><Sport /></ProtectedRoute>} />
             <Route path="/cabinet" element={<ProtectedRoute><Cabinet /></ProtectedRoute>} />

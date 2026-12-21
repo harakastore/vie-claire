@@ -25,7 +25,6 @@ import { ResponsibilityTasks } from "@/components/tracking/ResponsibilityTasks";
 import { BlockRecurringList, useBlockRecurring } from "@/components/BlockRecurring";
 import { MissionBoards } from "@/components/MissionBoards";
 import { GoalChecklistButton } from "@/components/GoalChecklistButton";
-import { Goals2027Checklist } from "@/components/Goals2027Checklist";
 import { useHiddenSections, HideButton, HiddenBar } from "@/components/SectionHide";
 
 const DAY_NAMES = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
@@ -1564,10 +1563,6 @@ export default function Goals() {
       {!focusTasksOnly && (sections.isHidden("mission")
         ? <HiddenBar label="Mission de vie & boutons" onClick={() => sections.toggle("mission")} />
         : <MissionBoards onHide={() => sections.toggle("mission")} />
-      )}
-      {!focusTasksOnly && (sections.isHidden("goals2027")
-        ? <HiddenBar label="Suivi goals 2027" onClick={() => sections.toggle("goals2027")} />
-        : <Goals2027Checklist onHide={() => sections.toggle("goals2027")} />
       )}
       {!focusTasksOnly && (
               <div className="flex flex-wrap gap-2">

@@ -22,3 +22,4 @@
 - [x] Objectifs : bouton « masquer » pour chaque partie (mission, annuel, 90j, mois, semaine, chaque priorité, chaque colonne, tâches quotidiennes) + « Tout afficher »
 - [x] Tâches — vue semaine : thème modifiable et sauvegardé pour chaque jour
 - [x] Suivi goals 2027 : liste complète, progression, filtre, notes, dates et sauvegarde par compte
+- [x] Suivi goals 2027 : page dédiée avec entrée dans le menu, retirée d’Objectifs & Tâches

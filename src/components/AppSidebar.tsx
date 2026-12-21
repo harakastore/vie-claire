@@ -1,4 +1,4 @@
-import { LayoutDashboard, Receipt, CheckSquare, CreditCard, ListTodo, Target, Shield, Dumbbell, LogOut, Briefcase, User, GraduationCap, Trophy, History, CalendarCheck, Flame, TimerIcon } from "lucide-react";
+import { LayoutDashboard, Receipt, CheckSquare, CreditCard, ListTodo, Target, Shield, Dumbbell, LogOut, Briefcase, User, GraduationCap, Trophy, History, CalendarCheck, Flame, TimerIcon, Medal } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -21,6 +21,7 @@ const items = [
   { title: "Dépenses & Revenus", url: "/depenses", icon: Receipt },
   { title: "Crédits", url: "/credits", icon: CreditCard },
   { title: "Objectifs & Tâches", url: "/objectifs", icon: Target },
+  { title: "Suivi goals 2027", url: "/goals-2027", icon: Medal },
   { title: "Cabinet", url: "/cabinet", icon: Briefcase },
   { title: "Moi-même", url: "/moi-meme", icon: User },
   { title: "Apprentissage", url: "/apprentissage", icon: GraduationCap },
