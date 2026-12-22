@@ -1647,6 +1647,31 @@ export type Database = {
           },
         ]
       }
+      sunday_reviews: {
+        Row: {
+          entries: NonNullable<Json>
+          goal_year: number
+          reviewed: boolean
+          sunday: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          entries?: NonNullable<Json>
+          goal_year: number
+          reviewed?: boolean
+          sunday: string
+          user_id: string
+        }
+        Update: {
+          entries?: NonNullable<Json>
+          goal_year?: number
+          reviewed?: boolean
+          sunday?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       suppliers: {
         Row: {
           balance: number | null
@@ -1961,6 +1986,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      sunday_check_stats: { Args: { p_year: number }; Returns: Json }
     }
     Enums: {
       [_ in never]: never
